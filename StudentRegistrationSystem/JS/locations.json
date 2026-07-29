@@ -1,0 +1,27 @@
+{
+  "India": {
+    "Maharashtra": ["Kolhapur", "Pune", "Mumbai City", "Nagpur", "Nashik"],
+    "Karnataka": ["Bengaluru Urban", "Mysuru", "Mangaluru"],
+    "Delhi": ["New Delhi", "North Delhi", "South Delhi"]
+  },
+  "USA": {
+    "California": ["Los Angeles County", "San Diego County", "Orange County"],
+    "Texas": ["Harris County", "Dallas County", "Travis County"],
+    "New York": ["New York County", "Kings County", "Queens County"]
+  },
+  "Canada": {
+    "Ontario": ["Toronto", "Ottawa", "Hamilton"],
+    "Quebec": ["Montreal", "Quebec City"],
+    "British Columbia": ["Vancouver", "Victoria"]
+  },
+  "Australia": {
+    "New South Wales": ["Sydney", "Newcastle", "Wollongong"],
+    "Victoria": ["Melbourne", "Geelong"],
+    "Queensland": ["Brisbane", "Gold Coast"]
+  },
+  "UK": {
+    "England": ["Greater London", "Greater Manchester", "West Midlands"],
+    "Scotland": ["Glasgow City", "City of Edinburgh"],
+    "Wales": ["Cardiff", "Swansea"]
+  }
+}

@@ -1,0 +1,358 @@
+/* =========================================================
+   Student Registration System - Main Stylesheet
+   ========================================================= */
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #4361ee, #3a0ca3);
+    --success-gradient: linear-gradient(135deg, #2b9348, #007f5f);
+    --danger-gradient: linear-gradient(135deg, #d90429, #ef233c);
+    --bg-soft: #f4f6f9;
+    --card-radius: 18px;
+    --shadow-soft: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    background: var(--bg-soft);
+    color: #212529;
+}
+
+    [data-theme="dark"] body,
+    body.dark-mode {
+        background: #12141c;
+        color: #e9ecef;
+    }
+
+/* ---------- Sticky Navbar ---------- */
+.navbar-app {
+    background: var(--primary-gradient);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    box-shadow: var(--shadow-soft);
+}
+
+    .navbar-app .navbar-brand {
+        font-weight: 700;
+        color: #fff !important;
+        letter-spacing: .5px;
+    }
+
+    .navbar-app .nav-link {
+        color: rgba(255,255,255,0.9) !important;
+    }
+
+        .navbar-app .nav-link:hover {
+            color: #fff !important;
+        }
+
+/* ---------- Glassmorphism Cards ---------- */
+.glass-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--card-radius);
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: var(--shadow-soft);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .glass-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 36px rgba(0,0,0,0.12);
+    }
+
+/* ---------- Buttons ---------- */
+.btn-gradient-primary {
+    background: var(--primary-gradient);
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+    padding: .55rem 1.3rem;
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+    .btn-gradient-primary:hover {
+        opacity: .9;
+        transform: translateY(-1px);
+        color: #fff;
+    }
+
+.btn-gradient-success {
+    background: var(--success-gradient);
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+}
+
+.btn-gradient-danger {
+    background: var(--danger-gradient);
+    border: none;
+    color: #fff;
+    border-radius: 10px;
+}
+
+/* ---------- Dashboard Stat Cards ---------- */
+.stat-card {
+    border-radius: var(--card-radius);
+    padding: 1.4rem;
+    color: #fff;
+    box-shadow: var(--shadow-soft);
+}
+
+    .stat-card h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+
+    .stat-card.bg1 {
+        background: var(--primary-gradient);
+    }
+
+    .stat-card.bg2 {
+        background: var(--success-gradient);
+    }
+
+    .stat-card.bg3 {
+        background: linear-gradient(135deg, #f9844a, #f3722c);
+    }
+
+    .stat-card.bg4 {
+        background: linear-gradient(135deg, #7209b7, #560bad);
+    }
+
+/* ---------- Form ---------- */
+.form-section-title {
+    font-weight: 600;
+    border-left: 4px solid #4361ee;
+    padding-left: .6rem;
+    margin: 1.2rem 0 .8rem;
+}
+
+.photo-preview {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #4361ee;
+    box-shadow: var(--shadow-soft);
+}
+
+.was-validated .form-control:valid,
+.form-control.is-valid {
+    background-image: none;
+}
+
+.field-valid-icon {
+    color: #2b9348;
+    margin-left: 6px;
+}
+
+/* ---------- GridView / Table ---------- */
+.table-students thead {
+    background: var(--primary-gradient);
+    color: #fff;
+}
+
+.table-students tbody tr {
+    transition: background .15s ease;
+}
+
+    .table-students tbody tr:nth-child(even) {
+        background: rgba(67,97,238,0.05);
+    }
+
+    .table-students tbody tr:hover {
+        background: rgba(67,97,238,0.15) !important;
+    }
+
+.thumb-photo {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #4361ee;
+}
+
+.badge-verified {
+    background: #2b9348;
+}
+
+.badge-unverified {
+    background: #d90429;
+}
+
+mark.search-highlight {
+    background: #ffe66d;
+    padding: 0 2px;
+    border-radius: 3px;
+}
+
+/* ---------- Loading Spinner ---------- */
+.app-loader {
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.spinner-ring {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #dee2e6;
+    border-top-color: #4361ee;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+    background: #1b1e2b;
+    color: #ced4da;
+    padding: 1.4rem 0;
+    margin-top: 3rem;
+}
+
+/* ---------- Print ---------- */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    .table-students {
+        font-size: 12px;
+    }
+
+    body {
+        background: #fff !important;
+    }
+}
+
+/* ---------- Success Page ---------- */
+.success-check {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--success-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    animation: pop .4s ease;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0);
+    }
+
+    80% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ---------- intl-tel-input (Issue 2) ----------
+   Defensive overrides so the flag/country picker always renders as a
+   floating, scrollable panel - never as a plain inline bullet list -
+   even if a parent (glass-card, UpdatePanel wrapper, Bootstrap card)
+   would otherwise clip or reflow it. dropdownContainer:document.body
+   in custom.js already avoids the clipping case; these rules are a
+   belt-and-braces guard for whichever container the list ends up in. */
+.iti {
+    width: 100%;
+    display: block;
+    position: relative;
+}
+    /* Keep flag button + number in ONE row/box (classic intl-tel-input look),
+   never stacked on separate lines, and never covering the typed digits. */
+    .iti input,
+    .iti input[type="text"],
+    .iti input[type="tel"] {
+        width: 100% !important;
+        padding-left: 88px !important; /* wider than before to clear flag + "+91" dial-code text */
+        color: #212529 !important;
+        background-color: #fff !important;
+        position: relative;
+        z-index: 1;
+    }
+
+.iti__flag-container {
+    position: absolute !important;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+}
+
+.iti__selected-dial-code {
+    margin-left: 6px;
+    font-weight: 600;
+    color: #212529;
+}
+
+.iti__country-list {
+    position: absolute !important;
+    z-index: 3000 !important;
+    list-style: none !important;
+    margin: 0;
+    padding: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    box-shadow: var(--shadow-soft);
+    background: #fff;
+}
+
+.iti__country {
+    display: flex;
+    align-items: center;
+}
+
+/* Mobile / Gender / DOB sit in the same row - keep their tops aligned
+   even though the phone widget below the label is a plugin-managed
+   element rather than a plain form-control. */
+.row.g-3 > [class*="col-"] > label.form-label {
+    min-height: 1.4rem;
+}
+
+/* ---------- State / District "Other" free-text fallback (Issue 4/5) ---------- */
+.other-input {
+    animation: fadeIn .2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    .stat-card h2 {
+        font-size: 1.5rem;
+    }
+
+    .photo-preview {
+        width: 100px;
+        height: 100px;
+    }
+}
